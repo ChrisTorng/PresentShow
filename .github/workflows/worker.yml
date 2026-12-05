@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/scripts/deploy-worker.mjs'
+      - '.github/workflows/worker.yml'
       - 'cloudflare/worker.js'
       - 'cloudflare/origin-policy.js'
 permissions:
