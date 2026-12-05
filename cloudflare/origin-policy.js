@@ -11,6 +11,10 @@ export function validOrigin(origin, env) {
           || (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31))) return true;
     }
   } catch { return false; }
-  return (env.ALLOWED_ORIGINS || 'https://christorng.idv.tw,http://christorng.idv.tw,https://present-show.vercel.app,https://christorng.github.io')
-    .split(',').map(value => value.trim()).includes(origin);
+  const origins = (env.ALLOWED_ORIGINS || 'https://present-show.christorng.idv.tw,https://christorng.idv.tw,http://christorng.idv.tw,https://present-show.vercel.app,https://christorng.github.io')
+    .split(',').map(value => value.trim());
+  // Existing production bindings still contain the old official Vercel origin.
+  // Keep them compatible without changing Durable Object bindings on deployment.
+  if (origins.includes('https://present-show.vercel.app')) origins.push('https://present-show.christorng.idv.tw');
+  return origins.includes(origin);
 }

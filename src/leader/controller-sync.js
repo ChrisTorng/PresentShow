@@ -7,7 +7,7 @@ export function leaderInvitation(href,endpoint,variant,room,{level='view',cueKey
  // A local controller can still share the HTTPS client through the public relay,
  // so phones have a secure context for screen wake lock without local TLS setup.
  const base=source.protocol==='http:'&&relay.protocol==='wss:'&&relay.hostname==='present-show-sync.christorng.workers.dev'
-   ? 'https://present-show.vercel.app/' : source.href;
+   ? 'https://present-show.christorng.idv.tw/' : source.href;
  const url=new URL('./leader'+variant+'.html',base);
  url.searchParams.set('room',room);url.searchParams.set('ws',endpoint);
  url.searchParams.set('mode',level);

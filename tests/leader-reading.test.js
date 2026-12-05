@@ -12,7 +12,7 @@ const raw={songTitlePage:false,songs:'# 歌\n前奏-副歌x2-主歌-副歌x*-尾
 test('LAN controllers share the HTTPS Leader for screen wake lock when using the production relay',()=>{
  const relay='wss://present-show-sync.christorng.workers.dev',room='a'.repeat(32);
  const secure=leaderInvitation('http://192.168.1.103:4173/',relay,'4',room);
- assert.equal(secure.origin,'https://present-show.vercel.app');assert.equal(secure.pathname,'/leader4.html');
+ assert.equal(secure.origin,'https://present-show.christorng.idv.tw');assert.equal(secure.pathname,'/leader4.html');
  assert.equal(secure.searchParams.get('room'),room);assert.equal(secure.searchParams.get('ws'),relay);
  const local=leaderInvitation('http://localhost:4173/','ws://127.0.0.1:8799','4',room);
  assert.equal(local.origin,'http://localhost:4173');

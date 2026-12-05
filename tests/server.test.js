@@ -39,7 +39,7 @@ test('Vercel, GitHub Pages and custom domain can read local YAML and relative im
 });
 
 test('CORS whitelist rejects other sites, suffix lookalikes, raw.githack and null origins', async () => {
-  for (const origin of ['https://other.vercel.app', 'https://present-show.vercel.app.evil.test', 'https://other.github.io', 'https://raw.githack.com', 'null']) {
+  for (const origin of ['https://present-show.christorng.idv.tw.evil.test', 'https://other.vercel.app', 'https://present-show.vercel.app.evil.test', 'https://other.github.io', 'https://raw.githack.com', 'null']) {
     const response = await fetch(`${base}/private/meeting/show.yml`, {headers:{Origin:origin}});
     assert.equal(response.status, 403);
     assert.equal(response.headers.get('access-control-allow-origin'), null);

@@ -4,7 +4,7 @@ compatibility_date = "2026-09-01"
 # For a custom domain, configure a Cloudflare route after deploying,
 # or leave workers.dev enabled and use https://present-show-sync.<account>.workers.dev.
 [vars]
-ALLOWED_ORIGINS = "http://christorng.idv.tw,https://christorng.idv.tw,https://present-show.vercel.app,https://christorng.github.io"
+ALLOWED_ORIGINS = "https://present-show.christorng.idv.tw,http://christorng.idv.tw,https://christorng.idv.tw,https://present-show.vercel.app,https://christorng.github.io"
 [[durable_objects.bindings]]
 name = "SHOW_ROOMS"
 class_name = "ShowRoom"

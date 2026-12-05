@@ -21,7 +21,7 @@ async function ready(){
  throw Error('Worker start timeout: '+logs);
 }
 const room=randomBytes(16).toString('hex'),key=randomBytes(32).toString('hex'),controlKey=randomBytes(32).toString('hex'),playbackKey=randomBytes(32).toString('hex'),base=(remote?remote.replace(/^http/,'ws'):'ws://127.0.0.1:8799')+'/ws/'+room;
-async function open(role,origin='https://present-show.vercel.app',control,client,invite={}){
+async function open(role,origin='https://present-show.christorng.idv.tw',control,client,invite={}){
  const params=new URLSearchParams({role});
  if(role==='controller'){params.set('key',key);params.set('controlKey',controlKey);params.set('playbackKey',playbackKey);}
  if(control)params.set('control',control);

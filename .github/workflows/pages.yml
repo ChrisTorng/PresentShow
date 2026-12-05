@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/pages.yml'
+      - 'tests/**'
+      - 'server.mjs'
+      - 'cloudflare/origin-policy.js'
       - 'index.html'
       - 'projector.html'
       - 'leader*.html'
@@ -33,7 +37,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: touch dist/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
   deploy:

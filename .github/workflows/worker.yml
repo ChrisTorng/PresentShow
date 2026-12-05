@@ -8,6 +8,7 @@ on:
       - '.github/workflows/worker.yml'
       - 'cloudflare/worker.js'
       - 'cloudflare/origin-policy.js'
+      - 'tests/origin-policy.test.js'
 permissions:
   contents: read
 concurrency:
@@ -25,6 +26,7 @@ jobs:
           node-version: '22'
       - run: node --check cloudflare/worker.js
       - run: node --check cloudflare/origin-policy.js
+      - run: node --test tests/origin-policy.test.js
       - name: Update existing Worker content only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

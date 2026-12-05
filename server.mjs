@@ -7,6 +7,7 @@ import { networkInterfaces } from 'node:os';
 import {configRoute,createConfigHandler} from './source-config.mjs';
 
 export const defaultCorsOrigins = [
+  'https://present-show.christorng.idv.tw',
   'https://present-show.vercel.app',
   'https://present-show-christorngs-projects.vercel.app',
   'https://present-show-git-main-christorngs-projects.vercel.app',

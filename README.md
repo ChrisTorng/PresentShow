@@ -1,5 +1,7 @@
 # PresentShow
 
+**正式網站：[PresentShow](https://present-show.christorng.idv.tw/)** · [公開範例](https://present-show.christorng.idv.tw/?config=examples/sample.yml) · [主唱介面](https://present-show.christorng.idv.tw/src/leader/singer.html)
+
 純前端聚會投影工具：繁體中文主控台、YAML／JSON 設定、純文字歌詞、獨立投影視窗、固定 seed 的動畫背景、YouTube／音訊／影片控制。不需服務端；YAML 解析器已隨網站附帶，日常使用不需安裝套件。
 
 ## 開始使用
@@ -19,9 +21,9 @@
 - `examples/sample.yml` 是完整公開示範，包含三首一般示範文字、命名背景與播放流程。`examples/sample.json` 保留原始 17 頁範例；兩種格式都可用。YouTube 使用官方 API 範例影片。
 - `private/`、`*.private.json`、`*.private.yml`、`*.private.yaml` 由 `.gitignore` 排除。私人檔可在入口本機選檔，不需上傳。
 - 在本機可開啟 `http://localhost:4173/?config=private/20260920/church.private.yml` 使用私人設定。三首使用者提供的歌曲共有 27 個歌詞畫面，安排在聚會 2 正式開始之後，依八個項目分組，頁數隨內容及自動空白頁而定。私人 JSON 也已更新；之後建議只編輯 YAML，兩份檔案不會自動同步。
-- `npm run build` 只複製明確列出的程式及 `examples/` 到 `dist/`，不包含 `private/`。將 **dist 裡的內容** 上傳至 `http://christorng.idv.tw/PresentShow/`；不要直接上傳整個專案。Git 忽略不代表網頁伺服器禁止存取。
-- Vercel 使用 `vercel.json` 指定純靜態網站（Framework Preset：Other）、`npm run build` 與輸出目錄 `dist`，避免將瀏覽器程式誤判為 Node 服務。正式站台為 https://present-show.vercel.app/，主唱介面為 https://present-show.vercel.app/src/leader/singer.html；之後預覽及分享皆使用 Vercel，不使用 raw.githack.com。
-- 直接載入範例：`http://christorng.idv.tw/PresentShow/?config=examples/sample.yml`。
+- `npm run build` 只複製明確列出的程式及 `examples/` 到 `dist/`，不包含 `private/`。GitHub Actions 測試、建置並將 `dist/` 發布至 GitHub Pages；不要直接發布整個專案。
+- 正式前端由 GitHub Pages 提供，網址為 https://present-show.christorng.idv.tw/；Cloudflare Worker 僅負責 WebSocket 同步及 Durable Object 儲存。原 Vercel 網址暫時保留相容性。
+- 直接載入範例：`https://present-show.christorng.idv.tw/?config=examples/sample.yml`。
 - 遠端設定：`?config=https%3A%2F%2Fexample.com%2Fmeeting.json`。跨網域來源須允許 CORS；一般 HTTPS 頁面不能抓 HTTP 設定，本機 loopback 來源由瀏覽器的本機網路權限管理。相對素材 URL 以設定檔網址為基準。
 - 網頁不能用網址任意讀取 `C:\…` 或 `file://…`。請本機選檔，並「選取素材資料夾」。檔案不會上傳或永久儲存，重整後須重新選取。
 - 素材資料夾可包含 `media/song.mp3`、`images/logo.png`；設定檔使用相同相對路徑，選取共同根資料夾。不支援 `../` 跳出選取的資料夾。
@@ -29,15 +31,16 @@
 
 ### 線上網站讀取本機私人設定與素材
 
-在專案目錄執行 `npm start`（修改伺服器後需重新啟動），再從 Vercel／GitHub Pages／個人網域的設定網址欄載入 `http://localhost:4173/private/20260920/church.private.yml`。也可直接開啟：
+在專案目錄執行 `npm start`（修改伺服器後需重新啟動），再從正式網站的設定網址欄載入 `http://localhost:4173/private/20260920/church.private.yml`。也可直接開啟：
 
-https://present-show.vercel.app/?config=http%3A%2F%2Flocalhost%3A4173%2Fprivate%2F20260920%2Fchurch.private.yml
+https://present-show.christorng.idv.tw/?config=http%3A%2F%2Flocalhost%3A4173%2Fprivate%2F20260920%2Fchurch.private.yml
 
 請允許 Chrome／Edge 提示的「本機網路存取」權限；若已封鎖，請到該網站的網站權限修改後重新載入。公開網站需使用 HTTPS 才能取得這項權限。localhost 指開啟網頁的那台電腦，手機無法透過這個網址讀取電腦上的素材。
 
 本機伺服器預設監聽 `0.0.0.0`，供同網路裝置讀取。若 Windows 防火牆詢問 Node.js 網路存取，請允許私人網路；手機也需與電腦連接同一個 Wi-Fi。只要本機使用時，可先設定 `$env:PRESENTSHOW_HOST = '127.0.0.1'` 再啟動。預設允許以下 origin 讀取（不含網站路徑）：
 
-- `https://present-show.vercel.app`、`https://present-show-christorngs-projects.vercel.app`、`https://present-show-git-main-christorngs-projects.vercel.app`
+- `https://present-show.christorng.idv.tw`（正式網站）
+- `https://present-show.vercel.app`（舊網址相容）、`https://present-show-christorngs-projects.vercel.app`、`https://present-show-git-main-christorngs-projects.vercel.app`
 - `https://christorng.github.io`（涵蓋其下所有 GitHub Pages 專案路徑）
 - `https://christorng.idv.tw`、`http://christorng.idv.tw`（HTTP 來源仍受瀏覽器安全限制）
 - 本機伺服器自己的 `http://localhost:<port>`、`http://127.0.0.1:<port>` 與接收連線之區域網路介面的 HTTP origin
@@ -299,9 +302,9 @@ sequence:
 
 ## 主唱手機介面（設計原型）
 
-四個 HTML 頁面、專用 JavaScript、共用歌曲資料與 `styles/` 樣式集中在 `src/leader/`，建置時保留相同目錄。Vercel 的舊 `/singer.html`、`/singer1.html`、`/singer2.html`、`/singer3.html` 網址會永久轉址到新位置；本機及其他靜態主機請使用新路徑。
+四個 HTML 頁面、專用 JavaScript、共用歌曲資料與 `styles/` 樣式集中在 `src/leader/`，建置時保留相同目錄。請使用 `src/leader/` 下的正式路徑；舊 Vercel 轉址暫時保留。
 
-開啟 https://present-show.vercel.app/src/leader/singer.html 或 `http://localhost:4173/src/leader/singer.html`。目前是獨立的 UI 設計原型，尚未接入主控台、投影視窗或跨裝置同步。歌詞及空行分頁沿用提供的聚會設定；不包含私人設定或素材。
+開啟 https://present-show.christorng.idv.tw/src/leader/singer.html 或 `http://localhost:4173/src/leader/singer.html`。目前是獨立的 UI 設計原型，尚未接入主控台、投影視窗或跨裝置同步。歌詞及空行分頁沿用提供的聚會設定；不包含私人設定或素材。
 
 第一版也可由 `src/leader/singer1.html` 開啟，與 `src/leader/singer.html` 相同。區段標題、歌詞、狀態及頁次文字已放大，歌詞保留原始分行，右側超出時漸淡隱藏，不自動折行；原有多頁橫滑及預備操作仍可使用。第一版的放大樣式獨立於第二、三版。
 
@@ -510,7 +513,7 @@ YouTube 含延續音樂的圖片／服事表頁，一律改用原配色的靜態
 
 ## 筆電來源主控與現場播放主控
 
-1. 在筆電用更新後的程式執行 `npm start`，在 [來源主控](https://present-show.vercel.app/?config=http%3A%2F%2Flocalhost%3A4173%2Fprivate%2F20261115%2Fchurch.private.yml) 載入原本的 private 設定。從網頁套用 YAML、歌詞或其他編輯會儲存到同一個檔案。用文字編輯器直接存檔也會被偵測。
+1. 在筆電用更新後的程式執行 `npm start`，在 [來源主控](https://present-show.christorng.idv.tw/?config=http%3A%2F%2Flocalhost%3A4173%2Fprivate%2F20261115%2Fchurch.private.yml) 載入原本的 private 設定。從網頁套用 YAML、歌詞或其他編輯會儲存到同一個檔案。用文字編輯器直接存檔也會被偵測。
 2. 點「播放主控連結」，選擇筆電在現場網路上的 IP。現場電腦用近期版本 Edge 或 Chrome 開啟產生的 `?play=…` 連結，點「連線至來源主控」並允許區域網路存取。設定和相對路徑的圖片、影片、音樂均由筆電提供。
 3. 在**播放主控**開啟投影視窗，並在它的主領面板啟用同步、發出瀏覽／預約／控制邀請。來源主控上存檔後，播放主控約每 1.5 秒檢查一次版本。有新版時「更新設定」會亮紅色。點擊後，主控預覽、投影視窗與已連線主領一併收到套用結果。更新時會依頁面對應保留目前播放與預選位置。
 
@@ -539,8 +542,8 @@ leaderPlans:
 
 ### Cloudflare Worker 初次部署
 
-1. 建立 Cloudflare 帳戶，啟用 Workers 免費方案；在 `cloudflare` 目錄執行 `npm install`、`npx wrangler login`、`npx wrangler deploy`。
-2. `cloudflare/wrangler.toml` 已設定 SQLite Durable Object migration、Worker binding 與來源網域清單；若換新網域，請更新 `ALLOWED_ORIGINS` 後重新部署。若在 Cloudflare 有自訂網域，也可額外配置 Worker Route。
+1. 正式 Worker 已建立，GitHub Actions 的 `Deploy PresentShow Sync Worker` 會自動部署程式碼；初次建立其他帳戶的 Worker 才需要使用 Wrangler。
+2. `cloudflare/wrangler.toml` 記錄 SQLite Durable Object migration、Worker binding 與允許來源。既有 Worker 的內容更新不重新建立儲存或變更 Bindings。
 3. 將部署後的網址（例如 `https://present-show-sync.<account>.workers.dev`）填入 PresentShow 主控上方的「主領即時同步」；按「啟用同步」，複製代碼或掃 QR Code。
 4. Leader 開啟其中一種 `leaderN.html`。從 QR 進入時會自動帶入 Worker 網址及代碼；手動進入則需填入這兩項。
 5. 主控載入歌詞設定後，Leader 就會收到歌曲、段落、播放順序、目前歌詞頁及預選項目。具有「預約」權限的主領可點選段落或歌詞頁，設定下一個播放項目。主控按「播出 →」或右方向鍵即切換投影並廣播。邀請網址下方另有「另開 Leader 頁面」連結，方便電腦測試。新加入、重新連線都會收到 Durable Object 保存的最新快照。
@@ -549,11 +552,11 @@ leaderPlans:
 
 Leader 4 一律以白底製作，以綠框標示目前播放、金框標示下一頁、紫框標示上一次播放的頁面，與主控一致；下一頁預覽不會使用段落色改變外框。跳至另一段時，歌詞平滑捲至原本的框線位置，框線高度也同步變化。同段翻頁保留整段位置，手動捲動或預選不會改變目前播放。預約頁面後，從實際播出的頁面接續播放。歌曲分頁按鈕會回到該首最後播放的段落，未唱歌曲回開頭，目前歌曲回目前段落頂端。左側僅呈現所有載入歌曲的段落及編排提示聯集；主歌與主歌1共用位置，標籤依瀏覽歌曲決定，其他編號段落亦同。
 
-WebSocket 使用 Durable Objects Hibernation，既不需要主控開放防火牆的入站 Port，也不需主控長時間維持 HTTP 輪詢。Worker 與靜態網站獨立部署，並不限定 GitHub Pages 或 Vercel。QR Code 使用瀏覽器載入的 qrcodejs CDN 函式庫於本機產生；CDN 無法載入時仍可複製網址手動開啟，邀請網址不會送給 QR Code API 服務。
+WebSocket 使用 Durable Objects Hibernation，既不需要主控開放防火牆的入站 Port，也不需主控長時間維持 HTTP 輪詢。正式 Worker 與 GitHub Pages 靜態網站獨立部署。QR Code 使用瀏覽器載入的 qrcodejs CDN 函式庫於本機產生；CDN 無法載入時仍可複製網址手動開啟，邀請網址不會送給 QR Code API 服務。
 
 **資料傳輸說明：** 未啟用同步時，主控所載入的私人檔案不會送往同步服務。啟用後，歌曲歌詞、歌曲名稱、演唱順序、頁面文字與播放位置會經由加密 WebSocket 傳送到 Cloudflare Worker 並儲存在 Durable Object。會前與敬拜中額外的非歌詞頁只有「控制」權限能收到。
 
-**部署狀態：** GitHub 的 Worker 程式碼不是 Cloudflare 的正式部署。需要在 Cloudflare 帳戶執行上面的 Wrangler 步驟，才能讓 WebSocket 實際互連。
+**部署方式：** GitHub Actions 以 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID` 更新正式 Worker；前端由獨立的 Pages workflow 發布。
 
 
 ## 每次聚會的設定與另存提醒
