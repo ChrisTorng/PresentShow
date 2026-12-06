@@ -10,6 +10,8 @@ test('sync accepts LAN browsers while rejecting public addresses and lookalike h
 test('official GitHub Pages origin works with existing production bindings',()=>{
   const production = {ALLOWED_ORIGINS:'https://christorng.idv.tw,https://present-show.vercel.app,https://christorng.github.io'};
   assert.equal(validOrigin('https://present-show.christorng.idv.tw',production),true);
+  assert.equal(validOrigin('https://present-show.vercel.app',production),false);
+  assert.equal(validOrigin('https://present-show.vercel.app',{}),false);
   assert.equal(validOrigin('https://present-show.christorng.idv.tw',{}),true);
   assert.equal(validOrigin('https://present-show.christorng.idv.tw.evil.test',production),false);
   assert.equal(validOrigin('https://present-show.christorng.idv.tw',{ALLOWED_ORIGINS:'https://example.com'}),false);

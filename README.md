@@ -40,7 +40,6 @@ https://present-show.christorng.idv.tw/?config=http%3A%2F%2Flocalhost%3A4173%2Fp
 本機伺服器預設監聽 `0.0.0.0`，供同網路裝置讀取。若 Windows 防火牆詢問 Node.js 網路存取，請允許私人網路；手機也需與電腦連接同一個 Wi-Fi。只要本機使用時，可先設定 `$env:PRESENTSHOW_HOST = '127.0.0.1'` 再啟動。預設允許以下 origin 讀取（不含網站路徑）：
 
 - `https://present-show.christorng.idv.tw`（正式網站）
-- `https://present-show.vercel.app`（舊網址相容）、`https://present-show-christorngs-projects.vercel.app`、`https://present-show-git-main-christorngs-projects.vercel.app`
 - `https://christorng.github.io`（涵蓋其下所有 GitHub Pages 專案路徑）
 - `https://christorng.idv.tw`、`http://christorng.idv.tw`（HTTP 來源仍受瀏覽器安全限制）
 - 本機伺服器自己的 `http://localhost:<port>`、`http://127.0.0.1:<port>` 與接收連線之區域網路介面的 HTTP origin
@@ -48,7 +47,7 @@ https://present-show.christorng.idv.tw/?config=http%3A%2F%2Flocalhost%3A4173%2Fp
 支援 GET／HEAD／OPTIONS、影片 Range 請求及舊版 Private Network Access 預檢。其他 origin 回應 403。需要額外的 Vercel 預覽網域或其他個人網域時，以 PowerShell 設定完整 origin 清單再啟動：
 
 ```powershell
-$env:PRESENTSHOW_CORS_ORIGINS = 'https://your-preview.vercel.app,https://www.your-domain.example'
+$env:PRESENTSHOW_CORS_ORIGINS = 'https://preview.example.com,https://www.your-domain.example'
 npm start
 ```
 
