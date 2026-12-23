@@ -32,7 +32,7 @@ npm test
 npm run build
 ```
 
-本機網址 http://localhost:4173/；同網路手機請用主控電腦的區網網址。GitHub Pages 發布 `dist/`，Cloudflare Worker 只處理同步與 Durable Object。連線權限仍由主控管理。
+本機網址 http://localhost:4173/ ；同網路手機請用主控電腦的區網網址。GitHub Pages 發布 `dist/`，Cloudflare Worker 只處理同步與 Durable Object。連線權限仍由主控管理。
 
 ## 授權
 
