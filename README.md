@@ -1,5 +1,7 @@
 # PresentShow
 
+![操作畫面](docs/project-preview.webp)
+
 純前端聚會投影工具，支援繁體中文主控台、YAML／JSON 設定、歌詞、獨立投影視窗、動畫背景與媒體播放，並以 Cloudflare WebSocket 同步主領手機。
 
 [正式網站](https://present-show.christorng.idv.tw/) · [完整範例](https://present-show.christorng.idv.tw/?config=examples/sample.yml) · [主領介面](https://present-show.christorng.idv.tw/src/leader/singer.html)
